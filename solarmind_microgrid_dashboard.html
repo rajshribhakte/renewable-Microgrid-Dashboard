@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarMind | Microgrid Intelligence</title>
+<style>
+:root{--bg:#0a1119;--panel:#111d28;--panel2:#142330;--line:#243543;--text:#edf5f5;--muted:#8ea4b2;--green:#58e0a1;--blue:#63c8ff;--amber:#ffc66e;--red:#ff7d83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17372f 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.sidebar{padding:26px 18px;border-right:1px solid var(--line);background:rgba(8,15,22,.75)}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--green),#229d9a);display:grid;place-items:center;color:#072018;font-size:21px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:1.6px;margin-top:2px}
+.nav{margin-top:38px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#647b8b;margin:22px 12px 9px}.nav a{display:flex;align-items:center;gap:12px;color:#9eb0bd;text-decoration:none;padding:12px;border-radius:11px;margin:4px 0}.nav a.active{background:#18372f;color:var(--green);box-shadow:inset 3px 0 var(--green)}.nav .ico{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{position:sticky;top:calc(100vh - 120px);margin-top:50px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.sidebar-bottom strong{display:block;font-size:12px}.sidebar-bottom p{font-size:11px;color:var(--muted);margin:5px 0 0}
+main{padding:30px clamp(18px,3vw,42px);max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:700}.title{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;margin:5px 0 3px}.subtitle{color:var(--muted);margin:0}.top-actions{display:flex;gap:10px;align-items:center}.pill,.button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:10px;font-size:12px}.pill{color:var(--amber)}.button{cursor:pointer}.button:hover{border-color:var(--green)}
+.hero{display:grid;grid-template-columns:1.45fr .75fr;gap:16px;margin-bottom:16px}.hero-card{border:1px solid #285047;border-radius:18px;padding:24px;background:linear-gradient(115deg,#15342e,#13232e 72%);position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;border:1px solid #3c7965;right:-80px;top:-110px;box-shadow:0 0 0 28px #24514333,0 0 0 58px #24514322}.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.status{font-size:11px;color:var(--green);background:#173d32;padding:6px 9px;border-radius:20px}.hero-card h2{font-size:22px;margin:20px 0 6px;letter-spacing:-.5px}.hero-card p{color:#a9c0c2;margin:0;max-width:500px}.hero-foot{display:flex;gap:25px;margin-top:24px;flex-wrap:wrap}.hero-foot span{color:var(--muted);font-size:11px}.hero-foot b{display:block;color:var(--text);font-size:16px;margin-top:4px}.hero-side{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}.side-title{color:var(--muted);font-size:12px}.battery{display:flex;align-items:center;gap:16px;margin:15px 0}.ring{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0 85%,#263946 85% 100%);position:relative}.ring:before{content:"";position:absolute;inset:8px;background:var(--panel);border-radius:50%}.ring b{position:relative;font-size:22px}.battery-info b{font-size:21px;display:block}.battery-info small{color:var(--muted)}.small-note{font-size:11px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.kpi,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.kpi-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.kpi-icon{width:30px;height:30px;border-radius:9px;background:#1d3440;display:grid;place-items:center;color:var(--blue);font-size:16px}.kpi-value{font-size:27px;font-weight:750;letter-spacing:-.7px;margin:13px 0 2px}.kpi-sub{font-size:11px;color:var(--muted)}.up{color:var(--green)}.amber{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}.card h3{margin:0;font-size:15px}.card-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.select{background:#182936;color:#b6c6cf;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:11px}
+.chart{height:220px;width:100%;display:block}.legend{display:flex;gap:18px;color:var(--muted);font-size:11px;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}.insight{padding:13px;border-radius:12px;background:#192e2c;border:1px solid #294d43;margin-top:14px;color:#c4e7d7;font-size:12px}.insight b{color:var(--green)}
+.breakdown{display:grid;gap:17px}.bar-row{display:grid;grid-template-columns:110px 1fr 40px;gap:12px;align-items:center;font-size:12px}.bar-row label{color:#b5c5ce}.track{height:8px;border-radius:8px;background:#253744;overflow:hidden}.fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#36b989,var(--green))}.bar-row strong{text-align:right;font-size:11px}
+.bottom-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.progress-list{display:grid;gap:12px}.progress-item{display:flex;align-items:center;gap:12px;padding:11px;background:#14232e;border-radius:11px}.check{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:12px;flex-shrink:0}.done{background:#1b4034;color:var(--green)}.next{background:#453822;color:var(--amber)}.pending{background:#263440;color:#8ca2b0}.progress-item strong{font-size:12px;display:block}.progress-item small{color:var(--muted);font-size:10px}.tag{margin-left:auto;font-size:10px;color:var(--muted);white-space:nowrap}.tag.complete{color:var(--green)}.tag.upcoming{color:var(--amber)}
+.alert{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.alert:last-child{border-bottom:0}.alert-symbol{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#3c3020;color:var(--amber);flex-shrink:0}.alert strong{display:block;font-size:12px}.alert p{margin:3px 0 0;color:var(--muted);font-size:11px}
+footer{text-align:center;color:#607584;font-size:10px;padding:25px 0 8px}
+@media(max-width:1100px){.app{grid-template-columns:70px 1fr}.sidebar{padding:22px 10px}.brand{justify-content:center}.brand-text,.navlabel,.nav a span:not(.ico),.sidebar-bottom{display:none}.nav a{justify-content:center;padding:13px}.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}main{padding:20px 14px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between}.grid2,.bottom-grid{grid-template-columns:1fr}.kpis{gap:9px}.kpi{padding:14px}.kpi-value{font-size:23px}.hero-card,.hero-side{padding:18px}.bar-row{grid-template-columns:85px 1fr 35px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">☼</div><div class="brand-text">SolarMind<small>MICROGRID INTELLIGENCE</small></div></div>
+  <nav class="nav">
+    <div class="navlabel">WORKSPACE</div>
+    <a class="active" href="#overview"><span class="ico">▦</span><span>Overview</span></a>
+    <a href="#energy"><span class="ico">ϟ</span><span>Energy analytics</span></a>
+    <a href="#battery"><span class="ico">▣</span><span>Battery status</span></a>
+    <a href="#sensors"><span class="ico">⌁</span><span>Sensor data</span></a>
+    <div class="navlabel">INTELLIGENCE</div>
+    <a href="#forecast"><span class="ico">◌</span><span>AI forecast</span></a>
+    <a href="#roadmap"><span class="ico">✓</span><span>Project progress</span></a>
+  </nav>
+  <div class="sidebar-bottom"><strong>Prototype dashboard</strong><p>Preview data is illustrative. Connect the hardware feed to show live readings.</p></div>
+</aside>
+<main id="overview">
+  <header class="topbar">
+    <div><div class="eyebrow">RENEWABLE ENERGY • SMART CONTROL</div><h1 class="title">Microgrid Overview</h1><p class="subtitle">Monitor generation, storage and energy demand in one place.</p></div>
+    <div class="top-actions"><span class="pill">● DEMO DATA</span><button class="button" onclick="refreshDemo()">↻ Refresh preview</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-top"><span class="eyebrow">SYSTEM INSIGHT</span><span class="status">● Prototype online</span></div>
+      <h2>Make every unit of solar energy count.</h2>
+      <p>IoT sensors collect operating conditions. The dashboard brings them together, while planned ML models will forecast generation and demand to support smarter energy decisions.</p>
+      <div class="hero-foot"><span>Monitoring controller<b>ESP32</b></span><span>Connectivity<b class="up">Wi-Fi connected*</b></span><span>AI module<b class="amber">In development</b></span></div>
+    </div>
+    <div class="hero-side" id="battery">
+      <div class="side-title">Battery charge • illustrative</div>
+      <div class="battery"><div class="ring"><b id="soc">85%</b></div><div class="battery-info"><b>Healthy reserve</b><small>Example state of charge</small></div></div>
+      <div class="small-note">Battery voltage/current sensors are planned. Replace this demo value with actual readings.</div>
+    </div>
+  </section>
+
+  <section class="kpis" id="sensors">
+    <div class="kpi"><div class="kpi-head">Solar generation <span class="kpi-icon">☀</span></div><div class="kpi-value" id="solar">1.84 <small style="font-size:13px;color:#9aadb9">kW</small></div><div class="kpi-sub"><span class="up">● Example</span> — not live hardware data</div></div>
+    <div class="kpi"><div class="kpi-head">Load consumption <span class="kpi-icon">ϟ</span></div><div class="kpi-value" id="load">0.92 <small style="font-size:13px;color:#9aadb9">kW</small></div><div class="kpi-sub">Illustrative connected load</div></div>
+    <div class="kpi"><div class="kpi-head">Temperature <span class="kpi-icon">♨</span></div><div class="kpi-value" id="temp">29.4 <small style="font-size:13px;color:#9aadb9">°C</small></div><div class="kpi-sub">DHT22 • current dashboard milestone</div></div>
+    <div class="kpi"><div class="kpi-head">Humidity <span class="kpi-icon">◉</span></div><div class="kpi-value" id="humidity">58 <small style="font-size:13px;color:#9aadb9">%</small></div><div class="kpi-sub">DHT22 • current dashboard milestone</div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card" id="energy">
+      <div class="card-head"><div><h3>Energy flow</h3><p>Illustrative daily generation vs. consumption</p></div><select class="select" id="period" onchange="drawChart()"><option value="day">Today</option><option value="week">7-day preview</option></select></div>
+      <canvas class="chart" id="energyChart"></canvas>
+      <div class="legend"><span><i class="dot" style="background:#58e0a1"></i>Solar generation</span><span><i class="dot" style="background:#63c8ff"></i>Load consumption</span></div>
+      <div class="insight">✦ <b>Energy insight:</b> In this sample, generation is higher than demand during peak sunlight. The planned optimizer can recommend storing surplus energy.</div>
+    </div>
+    <div class="card" id="forecast">
+      <div class="card-head"><div><h3>AI readiness & forecast</h3><p>Planned intelligence modules</p></div><span class="status">In progress</span></div>
+      <div class="breakdown">
+        <div class="bar-row"><label>Generation model</label><div class="track"><div class="fill" style="width:18%"></div></div><strong>Planned</strong></div>
+        <div class="bar-row"><label>Demand model</label><div class="track"><div class="fill" style="width:12%"></div></div><strong>Planned</strong></div>
+        <div class="bar-row"><label>Optimization</label><div class="track"><div class="fill" style="width:8%"></div></div><strong>Planned</strong></div>
+      </div>
+      <div class="insight">AI roadmap: learn from historical solar output, light intensity, time and load usage; then recommend when to use, store or conserve energy.</div>
+    </div>
+  </section>
+
+  <section class="bottom-grid" id="roadmap">
+    <div class="card">
+      <div class="card-head"><div><h3>Build progress</h3><p>Based on the current project roadmap</p></div><span class="small-note">Milestones</span></div>
+      <div class="progress-list">
+        <div class="progress-item"><span class="check done">✓</span><div><strong>ESP32 + Wi-Fi setup</strong><small>Controller configured and communicating</small></div><span class="tag complete">Completed</span></div>
+        <div class="progress-item"><span class="check done">✓</span><div><strong>DHT22 dashboard</strong><small>Temperature and humidity displayed</small></div><span class="tag complete">Completed</span></div>
+        <div class="progress-item"><span class="check next">→</span><div><strong>BH1750 light sensor</strong><small>Add light intensity monitoring</small></div><span class="tag upcoming">Next</span></div>
+        <div class="progress-item"><span class="check pending">○</span><div><strong>Solar + battery sensors</strong><small>Voltage and current monitoring</small></div><span class="tag">Pending</span></div>
+        <div class="progress-item"><span class="check pending">○</span><div><strong>Database, ML & optimization</strong><small>Historical data, forecasts and recommendations</small></div><span class="tag">Pending</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>System notifications</h3><p>Project-aware status panel</p></div></div>
+      <div class="alert"><div class="alert-symbol">⌁</div><div><strong>Sensor integration</strong><p>DHT22 is working in the current dashboard version. Add BH1750 as the next sensor milestone.</p></div></div>
+      <div class="alert"><div class="alert-symbol">ϟ</div><div><strong>Electrical readings unavailable</strong><p>Voltage, current, solar output and battery metrics are placeholders until sensors are connected.</p></div></div>
+      <div class="alert"><div class="alert-symbol">✦</div><div><strong>AI analysis not activated</strong><p>Forecast cards are roadmap indicators; no ML prediction is being presented as real.</p></div></div>
+    </div>
+  </section>
+  <footer>SolarMind • AI-Based Renewable Energy Monitoring & Optimization for Microgrids<br>*Prototype status and sample values are for UI demonstration only.</footer>
+</main>
+</div>
+<script>
+const ctx=document.getElementById('energyChart');
+function drawChart(){
+ const isWeek=document.getElementById('period').value==='week';
+ const labels=isWeek?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:['06','08','10','12','14','16','18'];
+ const gen=isWeek?[3.8,4.4,3.9,5.1,4.7,4.2,4.9]:[.2,.8,1.6,2.7,3.1,2.2,.6];
+ const load=isWeek?[2.9,3.2,3.4,3.1,3.6,3.3,3.0]:[.5,.7,.9,1.1,1.3,1.5,1.0];
+ const dpr=window.devicePixelRatio||1,w=ctx.clientWidth,h=ctx.clientHeight;ctx.width=w*dpr;ctx.height=h*dpr;
+ const c=ctx.getContext('2d');c.scale(dpr,dpr);c.clearRect(0,0,w,h);
+ const pad={l:34,r:10,t:10,b:28},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,max=Math.ceil(Math.max(...gen,...load)+.5);
+ c.font='10px Segoe UI';c.fillStyle='#8297a6';c.strokeStyle='#263946';c.lineWidth=1;
+ for(let i=0;i<=4;i++){let y=pad.t+ph*i/4;c.beginPath();c.moveTo(pad.l,y);c.lineTo(w-pad.r,y);c.stroke();c.fillText((max*(1-i/4)).toFixed(0),4,y+3)}
+ const step=pw/labels.length,bw=Math.min(13,step*.28);
+ labels.forEach((lab,i)=>{let x=pad.l+step*(i+.5);c.fillStyle='#8297a6';c.textAlign='center';c.fillText(lab,x,h-8);
+  [[gen[i],'#58e0a1',-bw*.65],[load[i],'#63c8ff',bw*.65]].forEach(([v,col,off])=>{let bh=v/max*ph;c.fillStyle=col;c.beginPath();c.roundRect(x+off-bw/2,pad.t+ph-bh,bw,bh,4);c.fill()});
+ });c.textAlign='start';
+}
+function refreshDemo(){document.getElementById('solar').innerHTML=(1.5+Math.random()*.8).toFixed(2)+' <small style="font-size:13px;color:#9aadb9">kW</small>';document.getElementById('load').innerHTML=(.65+Math.random()*.6).toFixed(2)+' <small style="font-size:13px;color:#9aadb9">kW</small>';document.getElementById('temp').innerHTML=(28+Math.random()*3).toFixed(1)+' <small style="font-size:13px;color:#9aadb9">°C</small>';document.getElementById('humidity').innerHTML=Math.round(50+Math.random()*15)+' <small style="font-size:13px;color:#9aadb9">%</small>';drawChart()}
+window.addEventListener('resize',drawChart);drawChart();
+</script>
+</body>
+</html>
